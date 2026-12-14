@@ -95,12 +95,13 @@ jobs:
       - name: Pull Docker Image
         run: docker pull "$IMAGE"
 
-      - name: Remove Old Container
-        run: docker rm -f securetaskapi || true
+      - name: Pull Docker Image
+        run: docker pull --platform linux/amd64 "$IMAGE"
 
       - name: Deploy Application
         run: |
           docker run -d \
+            --platform linux/amd64 \
             --name securetaskapi \
             -p 127.0.0.1:8080:8080 \
             "$IMAGE"
