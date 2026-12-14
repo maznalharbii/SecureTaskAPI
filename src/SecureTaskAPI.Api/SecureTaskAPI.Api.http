@@ -1,0 +1,6 @@
+@SecureTaskAPI.Api_HostAddress = http://localhost:5146
+
+GET {{SecureTaskAPI.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

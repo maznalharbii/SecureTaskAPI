@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SecureTaskAPI.Api/SecureTaskAPI.Api.csproj" />
+  </Folder>
+</Solution>
