@@ -32,3 +32,9 @@ jobs:
 
       - name: Run Unit Tests
         run: dotnet test --no-build
+
+              - name: Install Semgrep
+        run: pip install semgrep==1.189.0
+
+      - name: Run SAST Security Scan
+        run: semgrep scan --config p/csharp --config semgrep-rules.yml --metrics=off --error src/

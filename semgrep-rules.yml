@@ -1,0 +1,9 @@
+rules:
+  - id: insecure-md5
+    languages:
+      - csharp
+    severity: ERROR
+    message: MD5 is prohibited by our security policy.
+    pattern-either:
+      - pattern: System.Security.Cryptography.MD5.Create(...)
+      - pattern: MD5.Create(...)
