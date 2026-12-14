@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/SecureTaskAPI.Api/SecureTaskAPI.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SecureTaskAPI.Tests/SecureTaskAPI.Tests.csproj" />
+  </Folder>
 </Solution>
