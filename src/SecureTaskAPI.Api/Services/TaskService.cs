@@ -13,7 +13,7 @@ public class TaskService
 
     public TaskItem Add(TaskItem task)
     {
-        // _tasks.Add(task);
+        _tasks.Add(task);
         return task;
     }
 
