@@ -38,3 +38,34 @@ jobs:
 
       - name: Run SAST Security Scan
         run: semgrep scan --config p/csharp --config semgrep-rules.yml --metrics=off --error src/
+
+
+  build-and-push:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/maznalharbii/securetaskapi:latest
+            ghcr.io/maznalharbii/securetaskapi:${{ github.sha }}       
