@@ -54,14 +54,14 @@ public bool Delete(int id)
     return true;
 }
 
-public string GenerateInsecureHash(string input)
-{
-    using var md5 = System.Security.Cryptography.MD5.Create();
+// public string GenerateInsecureHash(string input)
+// {
+//     using var md5 = System.Security.Cryptography.MD5.Create();
 
-    byte[] data = System.Text.Encoding.UTF8.GetBytes(input);
+//     byte[] data = System.Text.Encoding.UTF8.GetBytes(input);
 
-    byte[] hash = md5.ComputeHash(data);
+//     byte[] hash = md5.ComputeHash(data);
 
-    return Convert.ToHexString(hash);
-}
+//     return Convert.ToHexString(hash);
+// }
 }
